@@ -1,0 +1,63 @@
+<html>
+<head>
+<title>Product List</title>
+</head>
+<body>
+
+<h1>Products</h1>
+
+Search by name: <input type="text" id="search" onkeyup="show()">
+<br><br>
+Max price: <input type="text" id="maxprice" onkeyup="show()">
+<br><br>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+    </tr>
+    <tbody id="list">
+    </tbody>
+</table>
+
+<p id="msg"></p>
+
+<script>
+var products = [
+    { name: "Laptop", price: 45000 },
+    { name: "Phone", price: 15000 },
+    { name: "Headphones", price: 999 },
+    { name: "Keyboard", price: 450 },
+    { name: "Mouse", price: 350 },
+    { name: "Watch", price: 3500 }
+];
+
+function show() {
+    var text = document.getElementById("search").value.toLowerCase();
+    var max = document.getElementById("maxprice").value;
+    var html = "";
+    var count = 0;
+
+    for (var i = 0; i < products.length; i++) {
+        if (products[i].name.toLowerCase().indexOf(text) != -1) {
+            if (max == "" || products[i].price <= Number(max)) {
+                html = html + "<tr><td>" + products[i].name + "</td><td>" + products[i].price + "</td></tr>";
+                count = count + 1;
+            }
+        }
+    }
+
+    document.getElementById("list").innerHTML = html;
+
+    if (count == 0) {
+        document.getElementById("msg").innerHTML = "No products found";
+    } else {
+        document.getElementById("msg").innerHTML = "";
+    }
+}
+
+show();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<html>
+<head>
+<title>Employee Registration Form</title>
+<style>
+h1 {
+    color: blue;
+}
+.error {
+    color: red;
+}
+</style>
+</head>
+<body>
+
+<h1>Employee Registration Form</h1>
+
+<form onsubmit="return check()">
+    Employee Name: <input type="text" id="name"> <span class="error" id="e1"></span>
+    <br><br>
+    Email: <input type="text" id="email"> <span class="error" id="e2"></span>
+    <br><br>
+    Mobile Number: <input type="text" id="mobile"> <span class="error" id="e3"></span>
+    <br><br>
+    Department:
+    <select id="dept">
+        <option value="">Select</option>
+        <option value="HR">HR</option>
+        <option value="IT">IT</option>
+        <option value="Finance">Finance</option>
+        <option value="Sales">Sales</option>
+    </select>
+    <span class="error" id="e4"></span>
+    <br><br>
+    Gender:
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female
+    <span class="error" id="e5"></span>
+    <br><br>
+    <input type="submit" value="Submit">
+</form>
+
+<hr>
+
+<h2>Employee Details</h2>
+<div id="result"></div>
+
+<script>
+function check() {
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var mobile = document.getElementById("mobile").value;
+    var dept = document.getElementById("dept").value;
+    var gender = "";
+    var ok = true;
+
+    document.getElementById("e1").innerHTML = "";
+    document.getElementById("e2").innerHTML = "";
+    document.getElementById("e3").innerHTML = "";
+    document.getElementById("e4").innerHTML = "";
+    document.getElementById("e5").innerHTML = "";
+
+    if (name == "") {
+        document.getElementById("e1").innerHTML = "Enter name";
+        ok = false;
+    }
+
+    if (email == "") {
+        document.getElementById("e2").innerHTML = "Enter email";
+        ok = false;
+    } else if (email.indexOf("@") == -1) {
+        document.getElementById("e2").innerHTML = "Email must have @";
+        ok = false;
+    }
+
+    if (mobile == "") {
+        document.getElementById("e3").innerHTML = "Enter mobile number";
+        ok = false;
+    } else if (mobile.length != 10) {
+        document.getElementById("e3").innerHTML = "Must be 10 digits";
+        ok = false;
+    }
+
+    if (dept == "") {
+        document.getElementById("e4").innerHTML = "Select department";
+        ok = false;
+    }
+
+    if (document.getElementsByName("gender")[0].checked) {
+        gender = "Male";
+    }
+    if (document.getElementsByName("gender")[1].checked) {
+        gender = "Female";
+    }
+    if (gender == "") {
+        document.getElementById("e5").innerHTML = "Select gender";
+        ok = false;
+    }
+
+    if (ok == true) {
+        document.getElementById("result").innerHTML = "Name: " + name + "<br>Email: " + email + "<br>Mobile: " + mobile + "<br>Department: " + dept + "<br>Gender: " + gender;
+    }
+
+    return false;
+}
+</script>
+
+</body>
+</html>

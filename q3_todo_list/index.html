@@ -1,0 +1,73 @@
+<html>
+<head>
+<title>To-Do List</title>
+</head>
+<body>
+
+<h1>To-Do List</h1>
+
+<input type="text" id="task">
+<button onclick="add()">Add Task</button>
+
+<br><br>
+
+<div id="list"></div>
+
+<script>
+var tasks = [];
+
+var saved = localStorage.getItem("tasks");
+if (saved) {
+    tasks = JSON.parse(saved);
+}
+
+function save() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function add() {
+    var t = document.getElementById("task").value;
+    if (t == "") {
+        alert("Enter a task");
+        return;
+    }
+    tasks.push({ text: t, done: false });
+    document.getElementById("task").value = "";
+    save();
+    show();
+}
+
+function complete(i) {
+    tasks[i].done = !tasks[i].done;
+    save();
+    show();
+}
+
+function del(i) {
+    tasks.splice(i, 1);
+    save();
+    show();
+}
+
+function show() {
+    var html = "";
+    for (var i = 0; i < tasks.length; i++) {
+        var text = tasks[i].text;
+        var check = "";
+        if (tasks[i].done) {
+            text = "<s>" + text + "</s>";
+            check = "checked";
+        }
+        html = html + "<input type='checkbox' " + check + " onclick='complete(" + i + ")'> " + text + " <button onclick='del(" + i + ")'>Delete</button><br><br>";
+    }
+    if (tasks.length == 0) {
+        html = "No tasks";
+    }
+    document.getElementById("list").innerHTML = html;
+}
+
+show();
+</script>
+
+</body>
+</html>
